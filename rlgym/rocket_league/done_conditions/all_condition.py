@@ -17,7 +17,7 @@ class AllCondition(DoneCondition[AgentID, GameState]):
 
     def is_done(self, agents: List[AgentID], state: GameState, shared_info: Dict[str, Any]) -> Dict[AgentID, bool]:
         # TODO can we optimize this with numpy?
-        combined_dones = {agent: False for agent in agents}
+        combined_dones = {agent: True for agent in agents}
         for condition in self.conditions:
             dones = condition.is_done(agents, state, shared_info)
             for agent, done in dones.items():
